@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<!-- важно для телефонов -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Люблю вас! Edresova one love</title>
+
+<style>
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+padding:25px 15px;
+font-family:Arial, sans-serif;
+
+/* красивый градиент */
+background: linear-gradient(135deg,#1a2a6c,#b21f1f,#fdbb2d);
+background-size:300% 300%;
+animation:gradientMove 10s ease infinite;
+}
+
+/* анимация градиента */
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* контейнер видео */
+#video-container{
+width:100%;
+max-width:420px;
+aspect-ratio:16/9;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 12px 35px rgba(0,0,0,0.4);
+}
+
+/* видео */
+#video{
+width:100%;
+height:100%;
+}
+
+/* картинка */
+#image{
+margin-top:30px;
+width:90%;
+max-width:360px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+
+}
+
+/* адаптация под очень маленькие телефоны */
+@media (max-width:480px){
+
+body{
+padding:20px 10px;
+}
+
+#image{
+width:95%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="video-container">
+<iframe id="video"
+src="https://www.youtube.com/embed/9ZQ_3Eosmjk?enablejsapi=1"
+frameborder="0"
+allowfullscreen>
+</iframe>
+</div>
+
+<!-- твоя картинка -->
+<img id="image" src="imageElaman1.jpeg">
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+
+var player;
+
+function onYouTubeIframeAPIReady(){
+player = new YT.Player('video',{
+events:{
+'onStateChange': onPlayerStateChange
+}
+});
+}
+
+function onPlayerStateChange(event){
+if(event.data == YT.PlayerState.ENDED){
+
+let img = document.getElementById("image");
+
+img.style.display="block";
+
+setTimeout(function(){
+img.style.opacity="1";
+},50);
+
+}
+}
+
+</script>
+
+</body>
+</html>
